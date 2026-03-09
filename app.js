@@ -1,5 +1,5 @@
 /* ========================================
-   HSE Home — Interactions (v2)
+   HSE Home — Interactions (v4)
    ======================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     compliance: {
       name: 'Compliance Assistant',
       tagline: 'Standards, policies & guidelines',
-      color: 'indigo',
+      color: 'slate',
       suggestions: [
         { icon: '📑', text: 'ISO 45001 requirements overview' },
         { icon: '✅', text: 'Environmental compliance checklist' },
@@ -81,6 +81,12 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     }
   };
+
+  const workspaces = [
+    { id: 'ddc', name: 'Destinations Development Company', role: 'HSE Manager', logo: 'D', active: true },
+    { id: 'neom', name: 'NEOM Construction', role: 'Safety Officer', logo: 'N', active: false },
+    { id: 'rda', name: 'Red Sea Development Authority', role: 'Inspector', logo: 'R', active: false }
+  ];
 
   // ── Modal ──
   function openModal(title, bodyHTML) {
@@ -114,6 +120,112 @@ document.addEventListener('DOMContentLoaded', () => {
     if (delta > 80) closeModal();
   }, { passive: true });
 
+  // ── Hamburger → Workspace Picker ──
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    const items = workspaces.map(ws => `
+      <div class="workspace-item ${ws.active ? 'workspace-item--active' : ''}" data-ws="${ws.id}">
+        <div class="workspace-item__logo">${ws.logo}</div>
+        <div class="workspace-item__info">
+          <div class="workspace-item__name">${ws.name}</div>
+          <div class="workspace-item__role">${ws.role}</div>
+        </div>
+        ${ws.active ? `
+          <div class="workspace-item__check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+        ` : ''}
+      </div>
+    `).join('');
+
+    openModal('Switch Workspace', `
+      <div class="workspace-list">${items}</div>
+      <div style="text-align:center;margin-top:16px;">
+        <button style="
+          background:var(--app-bg);
+          border:1px dashed var(--app-border);
+          border-radius:var(--r-md);
+          padding:12px;
+          width:100%;
+          cursor:pointer;
+          font-family:var(--font);
+          font-size:13px;
+          font-weight:600;
+          color:var(--app-text-2);
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          gap:6px;
+        ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Join New Workspace
+        </button>
+      </div>
+    `);
+
+    // Make workspace items clickable
+    setTimeout(() => {
+      document.querySelectorAll('.workspace-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const ws = workspaces.find(w => w.id === item.dataset.ws);
+          if (ws) {
+            workspaces.forEach(w => w.active = false);
+            ws.active = true;
+            document.querySelector('.header__company').textContent = ws.name;
+            closeModal();
+          }
+        });
+      });
+    }, 50);
+  });
+
+  // ── Alert Pills ──
+  document.querySelectorAll('.alert-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const status = pill.dataset.status;
+      const details = {
+        overdue: {
+          title: 'Overdue Observations',
+          body: `<div style="text-align:center;padding:20px 0;">
+            <div style="font-size:40px;margin-bottom:12px;">⚠️</div>
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">3 Overdue Observations</h3>
+            <p style="font-size:13px;color:var(--app-text-2);line-height:1.55;">
+              Safety observations requiring immediate review.<br/>
+              Oldest overdue by <strong>48 hours</strong>.
+            </p>
+          </div>`
+        },
+        incidents: {
+          title: 'Incidents',
+          body: `<div style="text-align:center;padding:20px 0;">
+            <div style="font-size:40px;margin-bottom:12px;">🚨</div>
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">5 Safety Events</h3>
+            <p style="font-size:13px;color:var(--app-text-2);line-height:1.55;">
+              <strong>2</strong> Near Misses • <strong>2</strong> First Aid • <strong>1</strong> Lost Time<br/>
+              All events require investigation.
+            </p>
+          </div>`
+        },
+        approvals: {
+          title: 'Pending Approvals',
+          body: `<div style="text-align:center;padding:20px 0;">
+            <div style="font-size:40px;margin-bottom:12px;">📋</div>
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">4 Pending Approvals</h3>
+            <p style="font-size:13px;color:var(--app-text-2);line-height:1.55;">
+              <strong>2</strong> Permits • <strong>1</strong> Risk Assessment • <strong>1</strong> Method Statement
+            </p>
+          </div>`
+        }
+      };
+      const d = details[status];
+      if (d) openModal(d.title, d.body);
+    });
+  });
+
   // ── Quick Actions ──
   document.querySelectorAll('.qa-card').forEach(card => {
     card.addEventListener('click', () => {
@@ -124,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <p class="create-action__hint">
           Tap to start a new <strong>${name}</strong>.<br/>
           Fill in details, attach photos, and assign to team members.<br/><br/>
-          <em style="color:var(--text-3);font-size:11px;">
+          <em style="color:var(--app-text-3);font-size:11px;">
             This is a preview — form fields will appear here.
           </em>
         </p>
@@ -146,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="task-card__badge task-card__badge--${t.priority.toLowerCase()}">${t.priority} Priority</span>
           </div>
         </div>
-        <p style="font-size:13px;color:var(--text-2);line-height:1.55;margin-bottom:16px;">${t.description}</p>
+        <p style="font-size:13px;color:var(--app-text-2);line-height:1.55;margin-bottom:16px;">${t.description}</p>
         <div class="task-detail__row">
           <div class="task-detail__row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <span class="task-detail__row-label">Location</span>
@@ -177,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div style="text-align:center;padding:28px 0;">
         <div style="font-size:40px;margin-bottom:12px;">📋</div>
         <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Task List</h3>
-        <p style="font-size:13px;color:var(--text-2);line-height:1.55;">
+        <p style="font-size:13px;color:var(--app-text-2);line-height:1.55;">
           You have <strong>8 tasks</strong> across 4 zones.<br/>
           3 are overdue and need attention.
         </p>
@@ -223,18 +335,56 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.classList.add('nav-tab--active');
       const name = tab.dataset.tab;
       if (name !== 'home') {
-        const labels = { tasks: 'Tasks', insights: 'Insights', ai: 'AI Assistant' };
-        const icons = { tasks: '📋', insights: '📊', ai: '🤖' };
+        const labels = { actions: 'Actions & Tasks', dashboard: 'Dashboard' };
+        const icons = { actions: '📋', dashboard: '📊' };
         openModal(labels[name] || name, `
           <div style="text-align:center;padding:28px 0;">
             <div style="font-size:40px;margin-bottom:12px;">${icons[name]}</div>
             <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">
               ${labels[name]} Screen
             </h3>
-            <p style="font-size:13px;color:var(--text-2);">Coming soon.</p>
+            <p style="font-size:13px;color:var(--app-text-2);">Coming soon.</p>
           </div>
         `);
       }
+    });
+  });
+
+  // ══════════════════════════════════════
+  //  CLIENT THEME ENGINE
+  // ══════════════════════════════════════
+
+  const themePresets = {
+    185: { accent: '#0B6E71', dark: '#064E50', light: '#14919B', soft: '#E6F5F5', name: 'Teal' },
+    210: { accent: '#1E56A0', dark: '#133B6E', light: '#2E78D2', soft: '#E8EFF8', name: 'Blue' },
+    350: { accent: '#C41E3A', dark: '#8B1528', light: '#E8425A', soft: '#FBEAED', name: 'Red' },
+    145: { accent: '#0F7B3F', dark: '#0A5A2D', light: '#15A353', soft: '#E6F5EC', name: 'Green' },
+    30:  { accent: '#D97706', dark: '#A35A04', light: '#F59E0B', soft: '#FEF3E2', name: 'Orange' },
+    270: { accent: '#7C3AED', dark: '#5B21B6', light: '#A78BFA', soft: '#F0EAFF', name: 'Purple' },
+    330: { accent: '#DB2777', dark: '#9D174D', light: '#F472B6', soft: '#FDE8F0', name: 'Pink' }
+  };
+
+  function applyClientTheme(hue) {
+    const theme = themePresets[hue];
+    if (!theme) return;
+
+    const root = document.documentElement;
+    root.style.setProperty('--client-accent', theme.accent);
+    root.style.setProperty('--client-accent-dark', theme.dark);
+    root.style.setProperty('--client-accent-light', theme.light);
+    root.style.setProperty('--client-accent-soft', theme.soft);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme.accent);
+  }
+
+  // Theme switcher demo
+  const swatches = document.querySelectorAll('.theme-swatch');
+  swatches.forEach(swatch => {
+    swatch.addEventListener('click', () => {
+      swatches.forEach(s => s.classList.remove('theme-swatch--active'));
+      swatch.classList.add('theme-swatch--active');
+      applyClientTheme(+swatch.dataset.hue);
     });
   });
 

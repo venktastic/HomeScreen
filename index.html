@@ -19,19 +19,17 @@
       <span class="status-bar__time">12:49</span>
       <div class="status-bar__icons">
         <svg viewBox="0 0 24 24" fill="currentColor">
-          <path
-            d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z" />
+          <path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z" />
         </svg>
         <svg viewBox="0 0 24 24" fill="currentColor">
-          <path
-            d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z" />
+          <path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z" />
         </svg>
       </div>
     </div>
 
-    <!-- ═══════ HEADER ═══════ -->
+    <!-- ═══════ HEADER (client-themed background) ═══════ -->
     <header class="header" id="header">
-      <button class="header__menu-btn" id="menuBtn" aria-label="Open menu">
+      <button class="header__menu-btn" id="menuBtn" aria-label="Switch workspace">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6" />
           <line x1="3" y1="12" x2="17" y2="12" />
@@ -48,23 +46,32 @@
           </svg>
         </div>
       </div>
-      <div class="header__avatar-wrap">
-        <img class="header__avatar" src="avatar.png" alt="User avatar" id="userAvatar" />
-        <div class="header__avatar-dot"></div>
+      <div class="header__right">
+        <button class="header__icon-btn" id="notifBtn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 01-3.46 0" />
+          </svg>
+          <span class="header__notif-dot"></span>
+        </button>
+        <div class="header__avatar-wrap">
+          <div class="header__avatar-initials" id="userAvatar">PS</div>
+        </div>
       </div>
     </header>
 
     <main class="main">
 
-      <!-- ═══════ ALERT RIBBON (replaces tall status cards) ═══════ -->
+      <!-- ═══════ ALERT RIBBON (compact pills) ═══════ -->
       <div class="alert-ribbon" aria-label="Safety alerts">
         <div class="alert-pill alert-pill--danger anim" data-status="overdue">
           <div class="alert-pill__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
-              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
           </div>
           <div class="alert-pill__text">
@@ -77,18 +84,18 @@
           <div class="alert-pill__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="8" x2="12" y2="12" />
-              <line x1="12" y1="16" x2="12.01" y2="16" />
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
           </div>
           <div class="alert-pill__text">
-            <span class="alert-pill__count">2</span>
+            <span class="alert-pill__count">5</span>
             <span class="alert-pill__label">Incidents</span>
           </div>
         </div>
 
-        <div class="alert-pill alert-pill--info anim anim-d2" data-status="inspections">
+        <div class="alert-pill alert-pill--info anim anim-d2" data-status="approvals">
           <div class="alert-pill__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
@@ -98,16 +105,16 @@
             </svg>
           </div>
           <div class="alert-pill__text">
-            <span class="alert-pill__count">5</span>
-            <span class="alert-pill__label">Inspections</span>
+            <span class="alert-pill__count">4</span>
+            <span class="alert-pill__label">Approvals</span>
           </div>
         </div>
       </div>
 
-      <!-- ═══════ QUICK ACTIONS (1 row of 4) ═══════ -->
+      <!-- ═══════ QUICK ACTIONS (raise safety events) ═══════ -->
       <section class="section" aria-label="Quick actions">
         <div class="section__header">
-          <h2 class="section__title">Quick Actions</h2>
+          <h2 class="section__title">Raise a Safety Event</h2>
         </div>
         <div class="quick-actions">
           <div class="qa-card anim" data-action="Observation">
@@ -159,10 +166,10 @@
         </div>
       </section>
 
-      <!-- ═══════ MY FOCUS TODAY ═══════ -->
-      <section class="section" aria-label="My focus today">
+      <!-- ═══════ YOUR FOCUS TODAY ═══════ -->
+      <section class="section" aria-label="Your focus for today">
         <div class="section__header">
-          <h2 class="section__title">My Focus Today</h2>
+          <h2 class="section__title">Your Focus Today</h2>
           <button class="section__link" id="viewAllTasks">View All</button>
         </div>
         <div class="task-list">
@@ -184,7 +191,7 @@
               </div>
             </div>
             <div class="task-card__right">
-              <span class="task-card__time">Overdue</span>
+              <span class="task-card__time task-card__time--overdue">Overdue</span>
               <svg class="task-card__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6" />
@@ -245,10 +252,12 @@
         </div>
       </section>
 
-      <!-- ═══════ ASK nAI ═══════ -->
-      <section class="ai-section" aria-label="Ask nAI">
+      <!-- ═══════ nAI CHATBOTS ═══════ -->
+      <section class="ai-section" aria-label="nAI Chatbots">
         <div class="section__header">
-          <h2 class="section__title">Ask nAI</h2>
+          <h2 class="section__title">
+            <span class="nai-brand">n</span>AI Assistants
+          </h2>
         </div>
         <div class="ai-cards-row">
           <div class="ai-card ai-card--teal anim" data-ai="ddc">
@@ -292,7 +301,7 @@
             </div>
           </div>
 
-          <div class="ai-card ai-card--indigo anim anim-d2" data-ai="compliance">
+          <div class="ai-card ai-card--slate anim anim-d2" data-ai="compliance">
             <div class="ai-card__top">
               <div class="ai-card__icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -318,7 +327,7 @@
 
     </main>
 
-    <!-- ═══════ BOTTOM NAV ═══════ -->
+    <!-- ═══════ BOTTOM NAV: Home / Actions / Dashboard ═══════ -->
     <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
       <button class="nav-tab nav-tab--active" data-tab="home" id="navHome">
         <svg class="nav-tab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -328,7 +337,7 @@
         </svg>
         <span class="nav-tab__label">Home</span>
       </button>
-      <button class="nav-tab" data-tab="tasks" id="navTasks">
+      <button class="nav-tab" data-tab="actions" id="navActions">
         <svg class="nav-tab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
@@ -336,29 +345,16 @@
           <line x1="9" y1="12" x2="15" y2="12" />
           <line x1="9" y1="16" x2="13" y2="16" />
         </svg>
-        <span class="nav-tab__label">Tasks</span>
+        <span class="nav-tab__label">Actions</span>
       </button>
-      <button class="nav-tab" data-tab="insights" id="navInsights">
+      <button class="nav-tab" data-tab="dashboard" id="navDashboard">
         <svg class="nav-tab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="20" x2="18" y2="10" />
           <line x1="12" y1="20" x2="12" y2="4" />
           <line x1="6" y1="20" x2="6" y2="14" />
         </svg>
-        <span class="nav-tab__label">Insights</span>
-      </button>
-      <button class="nav-tab" data-tab="ai" id="navAI">
-        <svg class="nav-tab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2a4 4 0 014 4c0 1.95-1.4 3.58-3.25 3.93" />
-          <path d="M12 2a4 4 0 00-4 4c0 1.95 1.4 3.58 3.25 3.93" />
-          <path d="M8.56 13.12A7 7 0 005 19h14a7 7 0 00-3.56-5.88" />
-          <circle cx="12" cy="12" r="1" />
-          <path d="M12 13v3" />
-          <path d="M10 19l-1 3" />
-          <path d="M14 19l1 3" />
-        </svg>
-        <span class="nav-tab__label">AI</span>
+        <span class="nav-tab__label">Dashboard</span>
       </button>
     </nav>
 
@@ -379,6 +375,20 @@
         </button>
       </div>
       <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ═══════ THEME DEMO SWITCHER ═══════ -->
+  <div class="theme-switcher" id="themeSwitcher">
+    <div class="theme-switcher__label">Client Theme:</div>
+    <div class="theme-switcher__swatches">
+      <button class="theme-swatch theme-swatch--active" data-hue="185" data-name="Teal" style="background:#0B6E71" title="Teal (default)"></button>
+      <button class="theme-swatch" data-hue="210" data-name="Blue" style="background:#1E56A0" title="Blue"></button>
+      <button class="theme-swatch" data-hue="350" data-name="Red" style="background:#C41E3A" title="Red"></button>
+      <button class="theme-swatch" data-hue="145" data-name="Green" style="background:#0F7B3F" title="Green"></button>
+      <button class="theme-swatch" data-hue="30" data-name="Orange" style="background:#D97706" title="Orange"></button>
+      <button class="theme-swatch" data-hue="270" data-name="Purple" style="background:#7C3AED" title="Purple"></button>
+      <button class="theme-swatch" data-hue="330" data-name="Pink" style="background:#DB2777" title="Pink"></button>
     </div>
   </div>
 
